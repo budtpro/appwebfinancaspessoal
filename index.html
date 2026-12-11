@@ -846,7 +846,7 @@ $('#fLogin').onsubmit = async e => {
   e.preventDefault(); const email = $('#lEmail').value.trim(), password = $('#lSenha').value; $('#lBtn').disabled = true; $('#lMsg').textContent = '';
   try {
     if (cadastro) {
-      const r = await sb.auth.signUp({ email, password }); if (r.error) throw r.error;
+      const r = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.href.split('#')[0] } }); if (r.error) throw r.error;
       $('#lMsg').textContent = r.data.session ? '' : 'Conta criada. Confirme pelo link enviado ao seu e-mail e depois entre aqui.';
     } else { const r = await sb.auth.signInWithPassword({ email, password }); if (r.error) throw r.error; }
   } catch (err) { $('#lMsg').textContent = /invalid login/i.test(err.message) ? 'E-mail ou senha incorretos.' : /not confirmed/i.test(err.message) ? 'Confirme seu e-mail pelo link recebido antes de entrar.' : err.message; }
